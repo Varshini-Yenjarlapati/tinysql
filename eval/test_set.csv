@@ -1,0 +1,61 @@
+id,difficulty,question,sql
+1,easy,How many orders are there in total?,SELECT COUNT(*) FROM orders;
+2,easy,How many customers live in the state SP?,SELECT COUNT(*) FROM customers WHERE customer_state = 'SP';
+3,easy,What are the different order statuses?,SELECT DISTINCT order_status FROM orders;
+4,easy,How many orders were canceled?,SELECT COUNT(*) FROM orders WHERE order_status = 'canceled';
+5,easy,What is the average item price?,SELECT AVG(price) FROM order_items;
+6,easy,What is the largest single payment?,SELECT MAX(payment_value) FROM payments;
+7,easy,How many products have no category?,SELECT COUNT(*) FROM products WHERE product_category_name IS NULL OR product_category_name = '';
+8,easy,How many sellers are there?,SELECT COUNT(*) FROM sellers;
+9,easy,How many unique customers are there?,SELECT COUNT(DISTINCT customer_unique_id) FROM customers;
+10,easy,What is the average review score?,SELECT AVG(review_score) FROM reviews;
+11,easy,How many reviews gave a score of 1?,SELECT COUNT(*) FROM reviews WHERE review_score = 1;
+12,easy,What is the total freight cost of all items?,SELECT SUM(freight_value) FROM order_items;
+13,easy,What are the 5 most expensive item prices?,SELECT price FROM order_items ORDER BY price DESC LIMIT 5;
+14,easy,How many payments were made by credit card?,SELECT COUNT(*) FROM payments WHERE payment_type = 'credit_card';
+15,easy,What payment types exist?,SELECT DISTINCT payment_type FROM payments;
+16,easy,How many customers are in each state?,"SELECT customer_state, COUNT(*) FROM customers GROUP BY customer_state;"
+17,easy,Which state has the most sellers?,"SELECT seller_state, COUNT(*) AS n FROM sellers GROUP BY seller_state ORDER BY n DESC LIMIT 1;"
+18,easy,What is the heaviest product weight in grams?,SELECT MAX(product_weight_g) FROM products;
+19,easy,How many orders were delivered?,SELECT COUNT(*) FROM orders WHERE order_status = 'delivered';
+20,easy,How many customers live in Sao Paulo city?,SELECT COUNT(*) FROM customers WHERE customer_city = 'sao paulo';
+21,medium,How many orders came from customers in RJ?,SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.customer_state = 'RJ';
+22,medium,How many orders were placed from each customer state?,"SELECT c.customer_state, COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id GROUP BY c.customer_state;"
+23,medium,Which state placed the most orders?,"SELECT c.customer_state, COUNT(*) AS n FROM orders o JOIN customers c ON o.customer_id = c.customer_id GROUP BY c.customer_state ORDER BY n DESC LIMIT 1;"
+24,medium,What is the total revenue from item prices of delivered orders?,SELECT SUM(oi.price) FROM orders o JOIN order_items oi ON o.order_id = oi.order_id WHERE o.order_status = 'delivered';
+25,medium,How many items were sold in each product category?,"SELECT p.product_category_name, COUNT(*) FROM order_items oi JOIN products p ON oi.product_id = p.product_id GROUP BY p.product_category_name;"
+26,medium,What are the top 5 categories by number of items sold?,"SELECT p.product_category_name, COUNT(*) AS n FROM order_items oi JOIN products p ON oi.product_id = p.product_id GROUP BY p.product_category_name ORDER BY n DESC LIMIT 5;"
+27,medium,What is the average item price per category?,"SELECT p.product_category_name, AVG(oi.price) FROM order_items oi JOIN products p ON oi.product_id = p.product_id GROUP BY p.product_category_name;"
+28,medium,Which 10 sellers sold the most items?,"SELECT seller_id, COUNT(*) AS n FROM order_items GROUP BY seller_id ORDER BY n DESC LIMIT 10;"
+29,medium,What is the total payment value per payment type?,"SELECT payment_type, SUM(payment_value) FROM payments GROUP BY payment_type;"
+30,medium,What is the average review score for delivered orders?,SELECT AVG(r.review_score) FROM orders o JOIN reviews r ON o.order_id = r.order_id WHERE o.order_status = 'delivered';
+31,medium,What is the average review score for canceled orders?,SELECT AVG(r.review_score) FROM orders o JOIN reviews r ON o.order_id = r.order_id WHERE o.order_status = 'canceled';
+32,medium,Which customer city has the most orders?,"SELECT c.customer_city, COUNT(*) AS n FROM orders o JOIN customers c ON o.customer_id = c.customer_id GROUP BY c.customer_city ORDER BY n DESC LIMIT 1;"
+33,medium,How many sellers are in each state?,"SELECT seller_state, COUNT(*) FROM sellers GROUP BY seller_state;"
+34,medium,What is the total freight cost per seller state?,"SELECT s.seller_state, SUM(oi.freight_value) FROM order_items oi JOIN sellers s ON oi.seller_id = s.seller_id GROUP BY s.seller_state;"
+35,medium,What is the average payment value per customer state?,"SELECT c.customer_state, AVG(p.payment_value) FROM payments p JOIN orders o ON p.order_id = o.order_id JOIN customers c ON o.customer_id = c.customer_id GROUP BY c.customer_state;"
+36,medium,How many orders were paid with boleto?,SELECT COUNT(DISTINCT order_id) FROM payments WHERE payment_type = 'boleto';
+37,medium,Which category has the highest average item price?,"SELECT p.product_category_name, AVG(oi.price) AS a FROM order_items oi JOIN products p ON oi.product_id = p.product_id GROUP BY p.product_category_name ORDER BY a DESC LIMIT 1;"
+38,medium,How many products are in each category?,"SELECT product_category_name, COUNT(*) FROM products GROUP BY product_category_name;"
+39,medium,How many 5-star reviews came from each customer state?,"SELECT c.customer_state, COUNT(*) FROM reviews r JOIN orders o ON r.order_id = o.order_id JOIN customers c ON o.customer_id = c.customer_id WHERE r.review_score = 5 GROUP BY c.customer_state;"
+40,medium,What is the average number of installments per payment type?,"SELECT payment_type, AVG(payment_installments) FROM payments GROUP BY payment_type;"
+41,medium,Which 5 sellers have the highest revenue?,"SELECT seller_id, SUM(price) AS rev FROM order_items GROUP BY seller_id ORDER BY rev DESC LIMIT 5;"
+42,medium,How many orders contain more than one item?,SELECT COUNT(*) FROM (SELECT order_id FROM order_items GROUP BY order_id HAVING COUNT(*) > 1);
+43,medium,What are the top 5 categories in English by items sold?,"SELECT t.product_category_name_english, COUNT(*) AS n FROM order_items oi JOIN products p ON oi.product_id = p.product_id JOIN category_translation t ON p.product_category_name = t.product_category_name GROUP BY t.product_category_name_english ORDER BY n DESC LIMIT 5;"
+44,medium,What is the average freight cost per category?,"SELECT p.product_category_name, AVG(oi.freight_value) FROM order_items oi JOIN products p ON oi.product_id = p.product_id GROUP BY p.product_category_name;"
+45,medium,How many unique customers have placed an order?,SELECT COUNT(DISTINCT c.customer_unique_id) FROM orders o JOIN customers c ON o.customer_id = c.customer_id;
+46,hard,How many orders were placed each year?,"SELECT strftime('%Y', order_purchase_timestamp) AS yr, COUNT(*) FROM orders GROUP BY yr;"
+47,hard,How many orders were placed each month in 2017?,"SELECT strftime('%Y-%m', order_purchase_timestamp) AS m, COUNT(*) FROM orders WHERE strftime('%Y', order_purchase_timestamp) = '2017' GROUP BY m;"
+48,hard,Which month had the most orders?,"SELECT strftime('%Y-%m', order_purchase_timestamp) AS m, COUNT(*) AS n FROM orders GROUP BY m ORDER BY n DESC LIMIT 1;"
+49,hard,What was the monthly revenue in 2018?,"SELECT strftime('%Y-%m', o.order_purchase_timestamp) AS m, SUM(oi.price) FROM orders o JOIN order_items oi ON o.order_id = oi.order_id WHERE strftime('%Y', o.order_purchase_timestamp) = '2018' GROUP BY m;"
+50,hard,What is the average delivery time in days?,SELECT AVG(julianday(order_delivered_customer_date) - julianday(order_purchase_timestamp)) FROM orders WHERE order_status = 'delivered' AND order_delivered_customer_date != '';
+51,hard,What is the average delivery time in days per customer state?,"SELECT c.customer_state, AVG(julianday(o.order_delivered_customer_date) - julianday(o.order_purchase_timestamp)) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_status = 'delivered' AND o.order_delivered_customer_date != '' GROUP BY c.customer_state;"
+52,hard,How many orders arrived later than the estimated delivery date?,SELECT COUNT(*) FROM orders WHERE order_delivered_customer_date != '' AND order_delivered_customer_date > order_estimated_delivery_date;
+53,hard,What percentage of delivered orders arrived late?,SELECT SUM(CASE WHEN order_delivered_customer_date > order_estimated_delivery_date THEN 1 ELSE 0 END) * 100.0 / COUNT(*) FROM orders WHERE order_status = 'delivered' AND order_delivered_customer_date != '';
+54,hard,What is the average review score for late versus on-time orders?,"SELECT CASE WHEN o.order_delivered_customer_date > o.order_estimated_delivery_date THEN 'late' ELSE 'on time' END AS status, AVG(r.review_score) FROM orders o JOIN reviews r ON o.order_id = r.order_id WHERE o.order_status = 'delivered' AND o.order_delivered_customer_date != '' GROUP BY status;"
+55,hard,What were the top 3 categories by revenue in 2018?,"SELECT p.product_category_name, SUM(oi.price) AS rev FROM orders o JOIN order_items oi ON o.order_id = oi.order_id JOIN products p ON oi.product_id = p.product_id WHERE strftime('%Y', o.order_purchase_timestamp) = '2018' GROUP BY p.product_category_name ORDER BY rev DESC LIMIT 3;"
+56,hard,Which sellers sold more than 100 items?,"SELECT seller_id, COUNT(*) AS n FROM order_items GROUP BY seller_id HAVING n > 100;"
+57,hard,Which customers placed more than one order?,"SELECT c.customer_unique_id, COUNT(*) AS n FROM orders o JOIN customers c ON o.customer_id = c.customer_id GROUP BY c.customer_unique_id HAVING n > 1;"
+58,hard,Which day of the week has the most orders?,"SELECT strftime('%w', order_purchase_timestamp) AS dow, COUNT(*) AS n FROM orders GROUP BY dow ORDER BY n DESC LIMIT 1;"
+59,hard,What is the average total payment per order?,"SELECT AVG(total) FROM (SELECT order_id, SUM(payment_value) AS total FROM payments GROUP BY order_id);"
+60,hard,Which category with at least 100 reviews has the worst average review score?,"SELECT p.product_category_name, AVG(r.review_score) AS a FROM reviews r JOIN order_items oi ON r.order_id = oi.order_id JOIN products p ON oi.product_id = p.product_id GROUP BY p.product_category_name HAVING COUNT(*) >= 100 ORDER BY a ASC LIMIT 1;"
