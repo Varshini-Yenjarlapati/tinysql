@@ -108,7 +108,7 @@ demo = gr.Interface(
     fn=answer,
     inputs=gr.Textbox(label="Ask a question about the store"),
     outputs=[
-        gr.Code(label="Generated SQL", language="sql"),
+        gr.Code(label="Generated SQL", language="sql", wrap_lines=True),
         gr.Dataframe(label="Result")
     ],
     title="TinySQL",
